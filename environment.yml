@@ -1,0 +1,67 @@
+name: MetaTargetPipe
+channels:
+  - conda-forge
+  - pyg
+  - nvidia
+  - pytorch
+  - defaults
+dependencies:
+  # ==================== Conda 基础稳定层（核心系统依赖） ====================
+  - python=3.9.18
+  - pip>=23.3.1
+  - setuptools=69.5.1
+  - git
+  - prody=2.2.0
+  - scipy=1.12.0
+  - rdkit=2022.03.3
+  - cudatoolkit=11.7
+  - numpy=1.26.4
+  - biopython=1.81
+
+  # ==================== 单一PIP段（全模型依赖，手动排序，无分段故障） ====================
+  - pip:
+    # 1. PyTorch 核心框架 (CUDA 117)
+    - torch==1.13.1+cu117
+    - torchvision==0.14.1+cu117
+    - torchaudio==0.13.1
+    --index-url https://download.pytorch.org/whl/cu117
+
+    # 2. PyTorch Geometric 算子库（严格匹配 torch1.13.1+cu117）
+    - torch_geometric==2.2.0
+    - torch_scatter==2.1.0+pt113cu117
+    - torch_sparse==0.6.16+pt113cu117
+    - torch_cluster==1.6.0+pt113cu117
+    - torch_spline_conv==1.2.1+pt113cu117
+    --find-links https://pytorch-geometric.com/whl/torch-1.13.1+cu117.html
+
+    # 3. 蛋白结构预测核心依赖 (OpenFold + ESMFold)
+    - fair-esm[esmfold]==2.0.0
+    - openfold @ git+https://github.com/aqlaboratory/openfold.git@4b41059694619831a7db195b7e0988fc4ff3a307
+    - pytorch-lightning==1.9.5
+    - dm-tree==0.1.8
+    - fairscale==0.4.13
+
+    # 4. DiffDock-NMDN 专用依赖
+    - seaborn==0.13.2
+    - tqdm==4.66.0
+    - PyYAML==6.0
+    - omegaconf==2.3.0
+    - ase==3.22.1
+    - dscribe==2.1.0
+    - MDAnalysis==2.4.3
+    - tensorboardX==2.6.2
+    - meeko==0.5.0
+    - Unidecode==1.3.8
+    - treelib==1.7.0
+    - dive-into-graphs==1.1.0
+    - tensorboard==2.14.0
+    - spyrmsd==0.1.1
+
+    # 5. 通用工具依赖
+    - pandas==1.5.1
+    - scikit-learn==1.1.0
+    - e3nn==0.5.1
+    - networkx==2.8.4
+    - pybind11==2.11.1
+    - torchmetrics==0.11.0
+    - requests==2.31.0
